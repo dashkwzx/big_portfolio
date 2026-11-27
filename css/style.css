@@ -1,0 +1,145 @@
+body {
+    margin: 0; /* обнуляет стандартные внешние отступы body, чтобы фон и содержимое страницы начинались от краёв окна браузера */
+    background-image: url("../images/fon.svg"); /* путь к фону: из папки css поднимаемся в корень проекта и переходим в images */
+    background-size: 640px auto; /* ширина фоновой картинки 640 пикселей, высота - подбирается сама с сохранением пропорций. Браузер повторяет картинку плиткой по горизонтали и вертикали, а фон прокручивается вместе со страницей */
+    font-family: "Arial", sans-serif; /* задает шрифт для всего текста на странице, указан "запасной вариант" (любой шрифт без засечек) */
+    color: #18203a;
+}
+
+header, main {
+    width: 85%; /* задаёт ширину каждого блока в размере 85% от ширины родительского элемента, оставляя свободное пространство по бокам */
+    margin: 0 auto; /* убирает вертикальные внешние отступы, а свободное место слева и справа распределяет поровну, центрируя блок */
+}
+
+header {
+    padding: 30px 0 25px; /* внутренний отступ: сверху 30px, слева и справа 0, снизу 25px */
+}
+
+h1 {
+    margin: 0 0 25px; 
+    font-family: "Arial Black", sans-serif;
+    font-size: 96px;
+    color: #2e3c6e;
+    text-align: center; /* выравнивает текст заголовка по центру его контейнера */
+    line-height: 0.95; /* устанавливает высоту строки равной 95% от размера шрифта, уменьшая вертикальное пространство вокруг текста */
+}
+
+h2 {
+    margin: 0 0 15px;
+    padding-bottom: 8px; /* создаёт внутренний отступ 8px между текстом заголовка и нижней линией */
+    border-bottom: 5px solid #9aa6d6; /* рамка только снизу, то есть сплошная линия толщиной 5px */
+    font-family: "Arial Black", sans-serif;
+    font-size: 48px;
+    color: #2e3c6e;
+}
+
+p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5; 
+}
+
+section {
+    margin-bottom: 20px; /* добавляет 20px свободного пространства после каждого смыслового раздела страницы */
+}
+
+a {
+    text-decoration: none; /* убираем подчёркивание у ссылок */
+    color: #4a5784;
+    font-weight: 600; /* задаёт полужирное начертание текста ссылок */
+    font-size: 20px;
+}
+
+a:hover {
+    color: #18203a;
+}
+
+nav {
+    display: flex; /* включает Flexbox: непосредственные дочерние элементы nav становятся flex-элементами и по умолчанию располагаются в строку */
+    justify-content: center; /* размещает ссылки по центру главной оси Flexbox, которая при стандартном направлении идёт слева направо */
+    gap: 30px; /* задаёт расстояние 30px между соседними ссылками меню, не добавляя отступов по краям контейнера */
+    padding: 18px;
+    background-color: rgba(255, 255, 255, 0.65);
+    border-radius: 12px; 
+}
+
+main {
+    box-sizing: border-box; /* padding учитывается внутри заданной ширины блока */
+    padding: 35px;
+    background-color: rgba(255, 255, 255, 0.65); 
+    border-radius: 12px;
+    margin-bottom: 60px; 
+}
+
+article {
+    display: flex;
+    gap: 30px;
+    margin: 20px 0; 
+    padding: 20px; 
+    background-color: rgba(217, 227, 245, 0.5);
+    border-radius: 12px;
+}
+
+article img {
+    display: block; /* изображение становится блочным элементом и занимает отдельную строку */
+    width: 300px;
+    height: auto;
+    border-radius: 6px;
+}
+
+.work-text h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    color: #4a5784;
+}
+
+.button {
+    display: inline-block; /* сочетает поведение строчного и блочного элемента: ссылка занимает ширину своего содержимого, но принимает вертикальные margin и padding */
+    margin: 0 0 20px;
+    padding: 12px 25px;
+    background-color: #4a5784; 
+    color: #ffffff;
+    font-size: 20px;
+    border-radius: 8px;
+}
+
+.button:hover {
+    background-color: #2e3c6e;
+    color: #ffffff;
+}
+
+.image-viewer {
+    position: relative; /* позволяет позиционировать кнопку закрытия относительно границ диалогового окна */
+    box-sizing: border-box; /* учитывает padding внутри размеров окна */
+    padding: 35px;
+    border: none; /* убирает стандартную рамку элемента dialog */
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.image-viewer img {
+    display: block;
+    max-width: 80vw; /* ограничивает ширину изображения 80% ширины области просмотра браузера */
+    max-height: 75vh; /* ограничивает высоту изображения 75% высоты области просмотра браузера */
+    width: auto;
+    height: auto;
+}
+
+.image-viewer button {
+    position: absolute; /* выводит кнопку из обычного потока и позволяет расположить её поверх содержимого окна */
+    padding: 1px 5px;
+    top: 9px;
+    right: 9px;
+    border: none;
+    background-color: rgba(217, 227, 245); 
+    font-size: 17px;
+    cursor: pointer; /* меняет курсор на указатель при наведении на кнопку */
+}
+
+.image-viewer::backdrop {
+    background-color: rgba(0, 0, 0, 0.8); /* затемняет область позади модального окна чёрным цветом с непрозрачностью 80% */
+}
+
+
+
+
