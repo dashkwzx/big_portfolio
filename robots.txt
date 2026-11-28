@@ -1,0 +1,8 @@
+# Правила для всех поисковых роботов
+User-agent: *
+# Запрет сканирования служебных папок проекта
+Disallow: /big_portfolio/css/
+Disallow: /big_portfolio/js/
+Disallow: /big_portfolio/images/
+# Разрешение сканирования остальных путей
+Allow: /
