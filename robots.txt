@@ -6,3 +6,5 @@ Disallow: /big_portfolio/js/
 Disallow: /big_portfolio/images/
 # Разрешение сканирования остальных путей
 Allow: /
+# Адрес XML-карты сайта
+Sitemap: https://dashkwzx.github.io/big_portfolio/sitemap.xml
